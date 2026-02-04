@@ -1,0 +1,90 @@
+.timeline-compact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.timeline-v-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 200px;
+}
+
+.timeline-entry {
+    display: flex;
+    gap: 15px;
+    padding-bottom: 20px;
+    position: relative;
+}
+
+.timeline-entry:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 20px;
+    bottom: 0;
+    width: 2px;
+    background: var(--glass-border);
+}
+
+.timeline-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--glass-border);
+    flex-shrink: 0;
+    z-index: 1;
+    margin-top: 4px;
+}
+
+.dot-maths { background: var(--accent-orange); box-shadow: 0 0 8px var(--accent-orange); }
+.dot-physics { background: var(--accent-purple); box-shadow: 0 0 8px var(--accent-purple); }
+.dot-chemistry { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+
+.timeline-content {
+    flex: 1;
+}
+
+.timeline-time {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.timeline-task {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.timeline-status {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+}
+
+.status-on-time { color: var(--accent-green); background: rgba(16, 185, 129, 0.1); }
+.status-delayed { color: var(--accent-orange); background: rgba(249, 115, 22, 0.1); }
+.status-active { color: var(--accent-purple); background: rgba(168, 85, 247, 0.1); }
+
+/* Layout fixes for profile */
+.profile-layout-main {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .profile-layout-main {
+        grid-template-columns: 1fr;
+    }
+}
+
+.timeline-card {
+    margin-top: 20px;
+}

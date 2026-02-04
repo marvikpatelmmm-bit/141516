@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - JEE Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/timeline.css">
+</head>
+<body>
+    <div class="app-layout">
+        <header class="navbar">
+            <div class="nav-brand">📚 JEE Tracker</div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="profile.html">Profile</a>
+                <a href="#" onclick="logout()">Logout</a>
+            </nav>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Left Column: Tasks -->
+            <section class="column-tasks">
+                <div class="section-header">
+                    <h2>Today's Plan</h2>
+                    <button onclick="openPlanModal()" class="btn-small">+ Plan Day</button>
+                </div>
+                
+                <div id="todo-list" class="task-list">
+                    <!-- Tasks injected via JS -->
+                    <div class="empty-state">Loading tasks...</div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button onclick="openEndDayModal()" class="btn-secondary" style="width: 100%">🌙 End Day</button>
+                </div>
+            </section>
+
+            <!-- Middle Column: Active Focus -->
+            <section class="column-focus">
+                <div id="active-task-container">
+                    <!-- Animated Ring Component -->
+                    <div class="animated-ring-container">
+                        <svg class="progress-ring" width="220" height="220">
+                            <circle class="ring-bg" cx="110" cy="110" r="90" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8"/>
+                            <circle class="ring-progress" cx="110" cy="110" r="90" fill="none" stroke="var(--accent-purple)" stroke-width="8" stroke-linecap="round" stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 110 110)"/>
+                        </svg>
+                        <div class="ring-content">
+                            <div class="ring-time" id="timer-display">00:00</div>
+                            <div class="ring-subject" id="timer-subject">NO ACTIVE</div>
+                            <div class="ring-task" id="timer-task">TASK</div>
+                            <div class="ring-estimate" id="timer-estimate">--/--</div>
+                        </div>
+                    </div>
+
+                    <div class="focus-controls" id="focus-controls" style="display: none;">
+                        <button onclick="completeCurrentTask()" class="btn-primary">✅ Complete</button>
+                    </div>
+                    <div id="no-active-msg" style="text-align: center; color: var(--text-secondary); margin-top: 20px;">
+                        Select a task to start the timer
+                    </div>
+                </div>
+
+                <div class="live-feed-section">
+                    <h3>Friends Live Activity 🔴</h3>
+                    <div id="live-feed-grid" class="feed-grid">
+                        <!-- User Cards injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Quick Stats -->
+            <section class="column-stats">
+                <div class="card">
+                    <h3>Your Day Stats</h3>
+                    <div class="stat-row">
+                        <span>Tasks Done</span>
+                        <span id="stat-done">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>On Time</span>
+                        <span id="stat-ontime" style="color: var(--accent-green)">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Delayed</span>
+                        <span id="stat-delayed" style="color: var(--accent-orange)">0</span>
+                    </div>
+                </div>
+
+                <div class="card timeline-card">
+                    <h3>Your Activity Timeline</h3>
+                    <div id="dash-timeline" class="timeline-compact">
+                        <!-- Timeline entries injected via JS -->
+                        <div class="empty-state">No activity yet</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Plan Day Modal -->
+    <div id="plan-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Plan Your Day</h2>
+                <span class="close-modal" onclick="closeModal('plan-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="task-inputs"></div>
+                <button onclick="addInputRow()" class="btn-text">+ Add Another Task</button>
+            </div>
+            <div class="modal-footer">
+                <button onclick="savePlan()" class="btn-primary">Save & Start Day</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- End Day Modal -->
+    <div id="end-day-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>End Day Summary</h2>
+                <span class="close-modal" onclick="closeModal('end-day-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Problems Solved</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="sum-math" placeholder="Maths">
+                        <input type="number" id="sum-phys" placeholder="Physics">
+                        <input type="number" id="sum-chem" placeholder="Chem">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Topics Covered</label>
+                    <textarea id="sum-topics" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Total Study Hours</label>
+                    <input type="number" step="0.1" id="sum-hours">
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="sum-notes" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Self Rating (1-5)</label>
+                    <input type="number" min="1" max="5" id="sum-rating">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="submitEndDay()" class="btn-primary">Complete Day</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/realtime.js"></script>
+</body>
+</html>

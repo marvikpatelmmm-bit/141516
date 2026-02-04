@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - JEE Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/timeline.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-brand">📚 JEE Tracker</div>
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="profile.html" class="active">Profile</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar-lg" id="p-avatar">U</div>
+            <div class="profile-info">
+                <h1 id="p-name">Loading...</h1>
+                <p id="p-username" style="color:var(--text-secondary)">@username</p>
+                <div class="profile-badges">
+                    <span class="badge">🔥 Streak: <span id="p-streak">0</span></span>
+                    <span class="badge">📅 Joined: <span id="p-joined">-</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics -->
+        <div class="analytics-grid">
+            <div class="stat-card">
+                <h3>Total Hours</h3>
+                <div class="value" id="s-hours">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Problems Solved</h3>
+                <div class="value" id="s-problems">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Success Rate</h3>
+                <div class="value" id="s-rate">0%</div>
+            </div>
+        </div>
+
+        <div class="profile-layout-main">
+            <div class="left-col">
+                <div class="section-title">Subject Breakdown (Problems)</div>
+                <div class="subject-bars" id="subject-bars">
+                    <!-- Injected -->
+                </div>
+
+                <div class="section-title">Recent Daily Notes</div>
+                <div class="history-list" id="history-list">
+                    <!-- Injected -->
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="section-title" style="display:flex; justify-content:space-between; align-items:center;">
+                    Study Timeline
+                    <input type="date" id="timeline-date-picker" style="width:auto; padding:5px; font-size:12px;">
+                </div>
+                <div id="profile-timeline" class="timeline-v-container">
+                    <div class="empty-state">Select a date to view activity</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

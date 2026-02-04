@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - JEE Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .lb-container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .lb-tabs { display: flex; gap: 10px; margin-bottom: 30px; justify-content: center; }
+        .lb-tab {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        .lb-tab.active { background: var(--accent-purple); color: white; border-color: var(--accent-purple); }
+        
+        .lb-card {
+            display: flex;
+            align-items: center;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            transition: transform 0.2s;
+        }
+        .lb-card:hover { transform: scale(1.02); }
+        .lb-rank { font-size: 24px; font-weight: bold; width: 50px; text-align: center; }
+        .rank-1 { color: #fbbf24; }
+        .rank-2 { color: #94a3b8; }
+        .rank-3 { color: #b45309; }
+        
+        .lb-avatar {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: #333; display: flex; align-items: center; justify-content: center;
+            margin-right: 20px; font-weight: bold;
+        }
+        .lb-info { flex: 1; }
+        .lb-stats { text-align: right; }
+        .lb-main-stat { font-size: 20px; font-weight: bold; color: var(--accent-blue); }
+        .lb-sub-stat { font-size: 12px; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-brand">📚 JEE Tracker</div>
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="leaderboard.html" class="active">Leaderboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <div class="lb-container">
+        <div class="lb-tabs">
+            <button class="lb-tab active" onclick="loadLeaderboard('weekly', this)">This Week</button>
+            <button class="lb-tab" onclick="loadLeaderboard('monthly', this)">This Month</button>
+            <button class="lb-tab" onclick="loadLeaderboard('alltime', this)">All Time</button>
+        </div>
+
+        <div id="lb-list">
+            <!-- Injected -->
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => loadLeaderboard('weekly'));
+
+        async function loadLeaderboard(period, btn) {
+            if(btn) {
+                document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('active'));
+                btn.classList.add('active');
+            }
+
+            const res = await fetch(`/api/leaderboard/${period}`);
+            let data = await res.json();
+            
+            // Sort by hours by default
+            data.sort((a, b) => b.hours - a.hours);
+
+            const container = document.getElementById('lb-list');
+            container.innerHTML = '';
+
+            data.forEach((user, index) => {
+                const rank = index + 1;
+                let rankClass = '';
+                if(rank === 1) rankClass = 'rank-1';
+                if(rank === 2) rankClass = 'rank-2';
+                if(rank === 3) rankClass = 'rank-3';
+
+                const div = document.createElement('div');
+                div.className = 'lb-card';
+                div.innerHTML = `
+                    <div class="lb-rank ${rankClass}">#${rank}</div>
+                    <div class="lb-avatar" style="background:linear-gradient(135deg, var(--accent-blue), var(--accent-purple))">${user.profile_picture}</div>
+                    <div class="lb-info">
+                        <h3>${user.name}</h3>
+                        <span style="font-size:12px; color:var(--text-secondary)">${user.tasks_done} tasks completed</span>
+                    </div>
+                    <div class="lb-stats">
+                        <div class="lb-main-stat">${user.hours.toFixed(1)} hrs</div>
+                        <div class="lb-sub-stat">${user.problems} Problems</div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
